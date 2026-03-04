@@ -1,0 +1,31 @@
+# Project configuration
+name: dbt_assignment
+version: '1.0.0'
+config-version: 2
+
+# Profile to use
+profile: dbt_assignment
+
+# Paths for different resources
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["data"]        # CSV files are in 'data/'
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:               # directories removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+# Configuring models
+models:
+  dbt_assignment:
+    example:
+      +materialized: view
+
+# Global seed config
+seeds:
+  dbt_assignment:
+    +quote_columns: true
+    +schema: PUBLIC
